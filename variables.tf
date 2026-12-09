@@ -14,6 +14,10 @@ Optional:
         - transport_stream_bitrate (required)
         - transport_stream_id (required)
         - transport_stream_reserved_bitrate (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -28,6 +32,11 @@ EOT
       transport_stream_bitrate                = number
       transport_stream_id                     = number
       transport_stream_reserved_bitrate       = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
